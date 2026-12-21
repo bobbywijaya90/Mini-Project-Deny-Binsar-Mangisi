@@ -64,3 +64,85 @@ Nilai akhir = presentasi dan tanya jawab 60% + repository 40%. Rubrik lengkap ad
 | Data cleaning | semua masalah data yang disisipkan terdeteksi dan ditangani di SQL, dengan alasan singkat |
 | Dimensional model | tabel dimensi dan fact sesuai rancangan, termasuk SCD untuk unit yang berganti nama dan deduplikasi fact |
 | Validasi dan Git | query validasi benar dan sesuai data, riwayat commit dan merge rapi |
+
+
+
+# Public Service Request Data Warehouse
+
+## 1. Deskripsi Proyek
+Proyek ini bertujuan membangun Data Warehouse sederhana
+untuk menganalisis data permintaan layanan publik tahun 2024.
+
+Proyek menggunakan PostgreSQL, Docker, Shell Script,
+dan SQL untuk proses ingestion, data cleaning,
+dimensional modeling, dan fact modeling.
+
+## 2. Teknologi yang Digunakan
+- Ubuntu 24 WSL
+- Docker Desktop
+- Docker Compose
+- PostgreSQL 16
+- Shell Script
+- SQL
+- Git dan GitLab
+
+## 3. Struktur Folder
+```text
+mini_project_starter/
+├── data/
+│   ├── service_requests_raw.csv
+│   └── unit_mapping.csv
+├── scripts/
+│   └── load_staging.sh
+├── sql/
+│   ├── 00_staging.sql
+│   ├── 01_clean.sql
+│   ├── 02_dim.sql
+│   ├── 03_fact.sql
+│   └── 04_validation.sql
+├── docker-compose.yml
+└── README.md
+```
+
+## 4. Konfigurasi Database
+Database menggunakan PostgreSQL 16 melalui Docker Compose.
+
+Database:
+- DBMS: PostgreSQL
+- Username: postgres
+- Database: postgres
+- Port: 5432
+
+## 5. Cara Menjalankan Proyek
+
+Jalankan container:
+
+```bash
+docker compose up -d
+```
+
+Periksa status container:
+
+```bash
+docker compose ps
+```
+
+Masuk ke PostgreSQL:
+
+```bash
+docker compose exec db psql -U postgres -d postgres
+```
+
+## 6. Tahapan Pengolahan Data
+1. Membuat tabel staging.
+2. Memuat data CSV ke staging.
+3. Membersihkan data duplikat dan inkonsistensi.
+4. Membuat tabel dimensi.
+5. Membuat tabel fakta.
+6. Melakukan validasi hasil Data Warehouse.
+
+## 7. Hasil Proyek
+Hasil akhir berupa Data Warehouse sederhana
+yang terdiri dari tabel staging, tabel dimensi,
+dan tabel fakta untuk analisis permintaan layanan publik.
+
