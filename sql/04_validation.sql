@@ -1,9 +1,10 @@
-- Tugas 6: tiga query validasi
+-- Tugas 6: tiga query validasi
 --   1. jumlah baris: staging vs clean vs fact (berapa yang dibuang dan kenapa?)
 --   2. rata-rata processing_days per unit
 --   3. rata-rata processing_days per service_type
 
 -- TODO
+
 SELECT
     u.unit_name,
 
@@ -49,3 +50,7 @@ FROM fact_service_request f
 
 JOIN dim_service_type s
     ON f.service_type_key = s.service_type_key
+
+GROUP BY s.service_type
+
+ORDER BY s.service_type;
